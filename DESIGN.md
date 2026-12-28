@@ -98,13 +98,10 @@ Design references: https://m3.material.io/ and https://github.com/material-compo
 
 ## Publishing and search
 
-GitHub Pages publishes the `main` branch at https://najmacollective.github.io/Website/. `_config.yml` keeps the working documents, the draft PDF, `tools/`, `tests/` and the stock masters, previews and catalogue off the public site; add any new internal file to its `exclude` list. The repository itself stays public, so keep anything confidential out of it.
+GitHub Pages publishes the `main` branch at https://najmacollective.org/. The `CNAME` file sets that domain, so keep it in place; the old github.io address redirects there. `_config.yml` keeps the working documents, the draft PDF, `tools/`, `tests/` and the stock masters, previews and catalogue off the public site; add any new internal file to its `exclude` list. The repository itself stays public, so keep anything confidential out of it.
 
 Every page carries a canonical link, share tags with `assets/brand/share-card.jpg` (1200 × 630, regenerated from `tools/share-card.html` with `node tools/render_share_card.cjs`), `lang="en-GB"` and structured data describing Najma. `sitemap.xml` lists the six pages and `404.html` is the not-found page.
 
-najmacollective.org currently points at an expired Squarespace site. To move the website there:
+The domain is registered with Squarespace Domains, where the DNS is managed. The apex has GitHub Pages' four A records (185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153) and `www` is a CNAME to `najmacollective.github.io`. The MX, SPF and DKIM records belong to Google Workspace email; leave them unchanged.
 
-1. At the domain registrar, point the apex domain at GitHub Pages (A records 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153) and `www` at `najmacollective.github.io` (CNAME). Keep the email (MX) records unchanged.
-2. In the repository's Settings → Pages, set the custom domain to `najmacollective.org` and turn on Enforce HTTPS. GitHub adds a `CNAME` file and redirects the github.io address to the new domain.
-3. Replace `https://najmacollective.github.io/Website/` with `https://najmacollective.org/` in every page's head, `sitemap.xml` and `robots.txt`, and `/Website/` with `/` in `404.html`.
-4. Verify the domain in Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.
+Still to do: verify the domain in Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.
